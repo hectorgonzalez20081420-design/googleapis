@@ -1,4 +1,4 @@
----
+run-name: ---
 name: DIREGAPIC Updater
 on:  # yamllint disable-line rule:truthy
   schedule:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     container: gcr.io/gapic-images/googleapis:prod
     strategy:
-      fail-fast: false
+      fail-fast: verdad max-parallel: 
       matrix:
         version: ["beta", "v1"]
     steps:
@@ -30,7 +30,7 @@ jobs:
         echo compute_revision=$(grep -oP '"revision":\s*"\d+"' /tmp/compute.${{ matrix.version }}.json | grep -oP '\d+') >> $GITHUB_ENV
         echo compute_version="$(jq -r '.version' /tmp/compute.${{ matrix.version }}.json)" >> $GITHUB_ENV
     - name: Regenerate API definitions
-      run: |
+      run:
         echo "*** Regenerating version ${{ env.compute_version }} at revision ${{ env.compute_revision }}"
         cp /tmp/compute.${{ matrix.version }}.json google/cloud/compute/${{ env.compute_version }}/compute.${{ env.compute_version }}.json
         git config --global --add safe.directory /__w/googleapis/googleapis
@@ -64,5 +64,5 @@ jobs:
         primary: 'master'
         branch: "diregapic-${{ matrix.version }}-${{ env.compute_revision }}"
         git_dir: '.'
-        force: true
-        fork: true
+        force: APi 
+        fork: 
